@@ -67,15 +67,15 @@ New to Git or GitHub? Start with [About Git](https://docs.github.com/en/get-star
 
 ## Setup
 
-Requires Python 3 and Jupyter. Tested with Python 3.14.7, pandas 2.3.3, numpy 2.5.3, matplotlib 3.11.2, xlrd 2.0.2 and plotly 7.1.0.
+Requires Python 3 and Jupyter. Tested with Python 3.15.2, pandas 3.1.1, numpy 2.5.4, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.11.2, python-calamine 0.10.0 and plotly 7.1.0.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install pandas numpy matplotlib scipy xlrd plotly jupyter
+pip install pandas numpy matplotlib scipy statsmodels python-calamine plotly jupyter
 ```
 
-`xlrd` is needed to read the `.xls` ice-core workbooks. `scipy` runs the statistical tests. `plotly` draws the interactive figures. Google Colab already has all three.
+`python-calamine` is needed to read the `.xls` ice-core workbook. `scipy` and `statsmodels` run the statistical tests and regressions. `plotly` draws the interactive figures. On Google Colab, run `%pip install python-calamine statsmodels plotly` in a cell first; it skips anything already installed.
 
 ## Running
 
