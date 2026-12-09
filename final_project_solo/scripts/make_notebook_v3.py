@@ -11,9 +11,7 @@ code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip("\n")))
 
 # ==============================================================================================
 md(r"""
-# Paper water and wet water on the Colorado River
-
-## Does a basin-level water stress score see a shared, over-allocated river?
+# Does a basin-level water stress score see a shared, over-allocated river?
 
 **Amanda Kelley-Teng** · GEOL 557A Earth Resource Data Science · Colorado School of Mines · Fall 2026 · Solo final project (draft for peer review)
 
