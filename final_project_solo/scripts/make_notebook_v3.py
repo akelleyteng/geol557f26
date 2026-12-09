@@ -31,9 +31,6 @@ If the hypothesis is right, the Colorado River Basin should show three things.
 2. **A shortfall paid from storage.** Reservoirs and groundwater lose water at a rate comparable to the gap between actual consumptive use (plus reservoir evaporation) and natural flow, and the steepest loss is in groundwater, the part of storage that recovers slowest.
 3. **A shortfall paid by the river itself.** Water reaches the Colorado River Delta in volume only in years when the river carries more than it has been promised, so in an over-allocated river the delta receives almost nothing and its riparian ecosystem depends on rare surplus years.
 
-**Contents.** 1 Introduction · 2 Methods · 3 Results (one section per prediction, plus a bonus model) · 4 Discussion · 5 Conclusions · References
-
-**Running this notebook.** Every cell runs top to bottom in Google Colab or a local Jupyter kernel. The first code cell installs any missing package and downloads the processed data bundle (about 40 MB) from this project's GitHub folder, so no login is needed. `scripts/build_bundle.py`, `data/SOURCES.md` and `data/SOURCES_cul_border.md` document how the bundle was cut from the raw NASA, USGS, Reclamation, IBWC and WRI files without changing any value.
 """)
 
 # ==============================================================================================
