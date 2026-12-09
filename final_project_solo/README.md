@@ -6,14 +6,14 @@
 
 ## Run it
 
-Open `GEOL557A_Final_ColoradoRiver_WaterStress_v3.ipynb` in Google Colab (File > Open notebook > GitHub, or upload the file) and choose Runtime > Run all. The first code cell installs missing packages and downloads `data/` from this branch, so no login is needed. It also runs locally from this folder.
+Open `GEOL557A_Final_ColoradoRiver_WaterStress_v4.ipynb` in Google Colab (File > Open notebook > GitHub, or upload the file) and choose Runtime > Run all. The first code cell installs missing packages and downloads `data/` from this branch, so no login is needed. It also runs locally from this folder.
 
-`GEOL557A_Final_ColoradoRiver_WaterStress.ipynb` is the earlier v1 draft, kept for comparison.
+`GEOL557A_Final_ColoradoRiver_WaterStress.ipynb` (v1) and `_v3.ipynb` are earlier drafts, kept for comparison.
 
 ## Layout
 
 ```
-GEOL557A_Final_ColoradoRiver_WaterStress_v3.ipynb  current notebook (Introduction, Methods, Results by prediction, Discussion)
+GEOL557A_Final_ColoradoRiver_WaterStress_v4.ipynb  current notebook (peer-review revisions; builder scripts/make_notebook_v4.py)
 GEOL557A_Final_ColoradoRiver_WaterStress.ipynb     v1 draft
 data/                                              processed data bundle (see data/SOURCES.md and data/SOURCES_cul_border.md)
 scripts/build_bundle.py                            how the GRACE, Aqueduct and state files were cut from the raw files
@@ -37,4 +37,7 @@ output/                                            monthly storage budget and an
 | `cul_annual_summary.csv`, `cul_annual_long.csv` | Reclamation consumptive uses and losses (Upper and Lower Basin data releases, decree accounting reports), 2001 to 2024 |
 | `mexico_deliveries_1971_2024.csv` | Reclamation Lower Colorado CU&L data release, Mexico sheet: treaty deliveries, deliveries in excess of treaty, Minute 242 bypass |
 | `border_flow_annual.csv` | IBWC annual Colorado River salinity reports, 2002 to 2024, including the 2014 Minute 319 pulse flow |
+| `gldas_vic_clsm10_basin_km3_200203_202608.csv` | GLDAS-2.1 VIC and CLSM 1.0 deg monthly, Earthdata Cloud OPeNDAP, summed to each basin (km3) |
+| `cul_system_use_1971_2024.csv` | Reclamation Upper and Lower Basin CU&L data releases, 1971 to 2024 system use |
+| `rise_mead_powell_jan1_storage_1971_2026.csv` | Reclamation RISE, 1 January storage at Lake Mead and Lake Powell |
 | `*_verification_checks.csv`, `cul_crosscheck_lcxlsx_vs_decree.csv` | Sum and cross-source checks run when the PDFs and workbooks were parsed |
