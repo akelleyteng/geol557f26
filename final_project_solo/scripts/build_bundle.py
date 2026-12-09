@@ -9,7 +9,7 @@ Run from final_project_solo/ with the raw files in RAW (edit the path below):
 
 Outputs (data/):
     grace_jpl_mascon_rl063v4_west.nc       GRACE/GRACE-FO lwe_thickness, uncertainty, mascon_ID; 28-49 N, 125-102 W
-    aqueduct40_baseline_west.gpkg          Aqueduct 4.0 baseline_annual polygons in the same box (BWS and GTD fields)
+    aqueduct40_baseline_west.gpkg          Aqueduct 4.0 baseline_annual polygons in the same box (U.S. and Mexico; BWS, BWD and GTD fields)
     states_west.geojson                    State outlines, dissolved from the Aqueduct polygons (gid_1)
     gldas_noah025_m21_colorado_subset_200203_202608.csv.gz   GLDAS subset, gzip of the file pulled from Earthdata Cloud OPeNDAP
     wbd_huc2_14_15_colorado.geojson        USGS WBD HU2 regions 14 and 15, as served by hydro.nationalmap.gov
@@ -42,10 +42,12 @@ sub.to_netcdf(OUT / "grace_jpl_mascon_rl063v4_west.nc", encoding=enc)
 # 2. Aqueduct 4.0 baseline_annual polygons in the box. Geometry is simplified to ~1 km (0.01 deg)
 #    so the file fits on GitHub; attribute values are untouched.
 cols = ["string_id", "pfaf_id", "gid_1", "name_1", "aqid", "area_km2",
-        "bws_raw", "bws_score", "bws_cat", "bws_label", "gtd_raw", "gtd_score", "gtd_cat", "gtd_label"]
+        "bws_raw", "bws_score", "bws_cat", "bws_label", "bwd_raw", "bwd_score", "bwd_cat", "bwd_label",
+        "gtd_raw", "gtd_score", "gtd_cat", "gtd_label"]
 aq = gpd.read_file(RAW / "aqueduct/GDB/Aq40_Y2023D07M05.gdb", layer="baseline_annual",
                    columns=cols, bbox=(LON[0], LAT[0], LON[1], LAT[1]))
-aq = aq[aq["gid_1"].str.startswith("USA", na=False)].copy()
+# Keep U.S. and Mexican sub-basins so the delta below the border is scored too.
+aq = aq[aq["gid_1"].str.startswith(("USA", "MEX"), na=False)].copy()
 aq["geometry"] = aq.geometry.simplify(0.01, preserve_topology=True)
 aq.to_file(OUT / "aqueduct40_baseline_west.gpkg", driver="GPKG")
 

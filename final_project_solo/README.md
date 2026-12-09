@@ -1,22 +1,26 @@
-# GEOL 557A solo final project: Colorado River storage versus Aqueduct water stress
+# GEOL 557A solo final project: paper water and wet water on the Colorado River
 
 **Author:** Amanda Kelley-Teng (solo project; separate from the group project in the rest of this repository)
 
-**Question:** Does a basin-level water stress score (WRI Aqueduct 4.0) capture the risk of a shared, over-allocated source like the Colorado River, and how do observed GRACE/GRACE-FO declines in total and groundwater storage compare with what the score suggests for siting water-intensive infrastructure such as AI data centers?
+**Hypothesis:** A basin-level water stress score (WRI Aqueduct 4.0) understates the risk of a shared, over-allocated river, because it compares demand with supply inside each sub-basin and never compares the water a river has been promised with the water it carries. The notebook tests three predictions: over-allocation that the score does not see, a shortfall paid from storage, and a shortfall paid by the delta.
 
 ## Run it
 
-Open `GEOL557A_Final_ColoradoRiver_WaterStress.ipynb` in Google Colab (File > Open notebook > GitHub, or upload the file) and choose Runtime > Run all. The first code cell installs missing packages and downloads `data/` from this branch, so no login is needed. It also runs locally from this folder.
+Open `GEOL557A_Final_ColoradoRiver_WaterStress_v3.ipynb` in Google Colab (File > Open notebook > GitHub, or upload the file) and choose Runtime > Run all. The first code cell installs missing packages and downloads `data/` from this branch, so no login is needed. It also runs locally from this folder.
+
+`GEOL557A_Final_ColoradoRiver_WaterStress.ipynb` is the earlier v1 draft, kept for comparison.
 
 ## Layout
 
 ```
-GEOL557A_Final_ColoradoRiver_WaterStress.ipynb   the notebook (Introduction, Methods, Results, Discussion)
-data/                                              processed data bundle (see data/SOURCES.md)
-scripts/build_bundle.py                            how data/ was cut from the raw NASA, USGS, Reclamation and WRI files
-scripts/make_notebook.py                           source of the notebook cells
-figures/                                           figures written by the notebook
-output/colorado_storage_budget_monthly_km3.csv     monthly storage budget written by the notebook
+GEOL557A_Final_ColoradoRiver_WaterStress_v3.ipynb  current notebook (Introduction, Methods, Results by prediction, Discussion)
+GEOL557A_Final_ColoradoRiver_WaterStress.ipynb     v1 draft
+data/                                              processed data bundle (see data/SOURCES.md and data/SOURCES_cul_border.md)
+scripts/build_bundle.py                            how the GRACE, Aqueduct and state files were cut from the raw files
+scripts/make_notebook_v3.py                        source of the v3 notebook cells (make_notebook.py builds v1)
+scripts/story_figs.py, scripts/v3_checks.py        stand-alone checks of the v3 figures and statistics
+figures/                                           figures written by the notebooks
+output/                                            monthly storage budget and annual allocation ledger written by the notebook
 ```
 
 ## Data
@@ -27,4 +31,10 @@ output/colorado_storage_budget_monthly_km3.csv     monthly storage budget writte
 | `gldas_noah025_m21_colorado_subset_200203_202608.csv.gz` | NASA GLDAS Noah 0.25 deg monthly v2.1, Earthdata Cloud OPeNDAP subset |
 | `wbd_huc2_14_15_colorado.geojson` | USGS Watershed Boundary Dataset, HU2 regions 14 and 15 |
 | `rise_colorado_reservoirs_storage_daily_2000_2026.csv` | Bureau of Reclamation RISE, daily storage for nine reservoirs |
-| `aqueduct40_baseline_west.gpkg`, `states_west.geojson` | WRI Aqueduct 4.0 baseline annual (CC BY 4.0), western U.S. |
+| `aqueduct40_baseline_west.gpkg`, `states_west.geojson` | WRI Aqueduct 4.0 baseline annual (CC BY 4.0), U.S. and Mexican sub-basins in the western box; BWS, BWD and GTD |
+| `usbr_natural_flow_lees_ferry_wy_1906_2024.csv` | Reclamation provisional natural flow at Lees Ferry, water years 1906 to 2024 |
+| `usbr_natural_flow_cy_leesferry_imperial_1906_2020.csv` | Reclamation current natural flow at Lees Ferry and above Imperial Dam, calendar years 1906 to 2020 |
+| `cul_annual_summary.csv`, `cul_annual_long.csv` | Reclamation consumptive uses and losses (Upper and Lower Basin data releases, decree accounting reports), 2001 to 2024 |
+| `mexico_deliveries_1971_2024.csv` | Reclamation Lower Colorado CU&L data release, Mexico sheet: treaty deliveries, deliveries in excess of treaty, Minute 242 bypass |
+| `border_flow_annual.csv` | IBWC annual Colorado River salinity reports, 2002 to 2024, including the 2014 Minute 319 pulse flow |
+| `*_verification_checks.csv`, `cul_crosscheck_lcxlsx_vs_decree.csv` | Sum and cross-source checks run when the PDFs and workbooks were parsed |
