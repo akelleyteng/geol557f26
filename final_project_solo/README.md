@@ -6,14 +6,14 @@
 
 ## Run it
 
-Open `GEOL557A_Final_ColoradoRiver_WaterStress_v5.ipynb` in Google Colab (File > Open notebook > GitHub, or upload the file) and choose Runtime > Run all. The first code cell installs missing packages and downloads `data/` from this branch, so no login is needed. It also runs locally from this folder.
+Open `GEOL557A_Final_ColoradoRiver_WaterStress_v6.ipynb` in Google Colab (File > Open notebook > GitHub, or upload the file) and choose Runtime > Run all. The first code cell installs missing packages and downloads `data/` from this branch, so no login is needed. It also runs locally from this folder.
 
 `GEOL557A_Final_ColoradoRiver_WaterStress.ipynb` (v1) and `_v3.ipynb` are earlier drafts, kept for comparison.
 
 ## Layout
 
 ```
-GEOL557A_Final_ColoradoRiver_WaterStress_v5.ipynb  current notebook (peer-review revisions; builder scripts/make_notebook_v5.py)
+GEOL557A_Final_ColoradoRiver_WaterStress_v6.ipynb  current notebook (peer-review revisions; builder scripts/make_notebook_v6.py)
 GEOL557A_Final_ColoradoRiver_WaterStress.ipynb     v1 draft
 data/                                              processed data bundle (see data/SOURCES.md and data/SOURCES_cul_border.md)
 scripts/build_bundle.py                            how the GRACE, Aqueduct and state files were cut from the raw files
